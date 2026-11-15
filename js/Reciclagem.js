@@ -53,9 +53,10 @@ const menuBtn = document.getElementById("menuBtn");
 const menuLista = document.getElementById("menuLista");
 
 if (menuBtn && menuLista) {
-
+    menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.addEventListener("click", () => {
-        menuLista.classList.toggle("ativo");
+        const aberto = menuLista.classList.toggle("ativo");
+        menuBtn.setAttribute("aria-expanded", String(aberto));
     });
 
 }
@@ -150,11 +151,11 @@ if (
     }
 
     if (btnleft) {
-        btnleft.addEventListener("click", proximo);
+        btnleft.addEventListener("click", anterior);
     }
 
     if (btnright) {
-        btnright.addEventListener("click", anterior);
+        btnright.addEventListener("click", proximo);
     }
 
     atualizar();
@@ -162,12 +163,10 @@ if (
     setInterval(proximo, 15000);
 }
 
-console.log("Slides encontrados:", slides.length);
-
-
 //add touch nos slides para
 
 const carrossel = document.querySelector(".carrossel-vertical");
+if (carrossel) {
  
 let startX = 0;
 let startY = 0;
@@ -195,3 +194,4 @@ if (deltaX < -50) {
 proximo();
 }
 });
+}

@@ -6,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos</title>
+    <link rel="icon" type="image/png" href="../imagens/logo com borda.png">
     <link rel="stylesheet" href="../css/projeto.css">
+    <link rel="stylesheet" href="../css/mobile-layout.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
 </head>
@@ -25,7 +27,8 @@
             <div class="informações">
                 <ul class="lista">
 
-                    <li><a href="../index.html"> inicio </a></li>
+                    <li><a href="../index.html"> Início </a></li>
+                    <li><a href="projetos.html"> Projetos e ONGs </a></li>
                     <li><a href="eventos.html"> Eventos </a></li>
                     <li><a href="vagas.html"> Vagas </a></li>
 
@@ -36,12 +39,13 @@
 
             <div class="menu-mobile">
 
-                <button id="menuBtn" class="menu-btn">
+                <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
                     ☰
                 </button>
 
                 <ul id="menuLista" class="menu-lista">
-                    <li><a href="../index.html">inicio</a></li>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="projetos.html">Projetos e ONGs</a></li>
                     <li><a href="eventos.html">Eventos</a></li>
                     <li><a href="vagas.html">Vagas</a></li>
                 </ul>
@@ -71,7 +75,7 @@
 
             <div class="filtros">
 
-                <input type="text" id="pesquisa" placeholder="Pesquisar projeto...">
+                <input type="search" id="pesquisa" placeholder="Buscar projetos e organizações...">
 
                 <select id="categoria">
                     <option value="Todos">Categorias</option>
@@ -81,11 +85,12 @@
                     <option value="Proteção Animal">Proteção Animal</option>
                     <option value="Cultura">Cultura</option>
                     <option value="Esporte">Esporte</option>
-                    <option value="Esporte">Tecnologia</option>
-                    <option value="Esporte">Assistência Social</option>
-                    <option value="Esporte">Terceira Idade</option>
-                    <option value="Esporte">Inclusão Social</option>
-                    <option value="Esporte">Conservação Marinha</option>
+                    <option value="Tecnologia">Tecnologia</option>
+                    <option value="Assistência Social">Assistência Social</option>
+                    <option value="Terceira Idade">Terceira Idade</option>
+                    <option value="Inclusão Social">Inclusão Social</option>
+                    <option value="Conservação Marinha">Conservação Marinha</option>
+                    <option value="Capacitação Profissional">Capacitação Profissional</option>
                 </select>
 
 
@@ -98,10 +103,10 @@
                     <option value="São Bernardo do Campo">São Bernardo do Campo</option>
                     <option value="Rio de Janeiro">Rio de Janeiro</option>
                     <option value="Mauá">Mauá</option>
-                    <option value="Santos">Santos </option>
+                    <option value="Santos">Santos</option>
                     <option value="Campinas">Campinas</option>
                     <option value="Guarulhos">Guarulhos</option>
-                    <option value="Diadema"> Diadema</option>
+                    <option value="Diadema">Diadema</option>
                 </select>
 
             </div>
@@ -114,13 +119,13 @@
 
         <!-- MODAL -->
 
-        <div id="modal" class="modal">
+        <div id="modal" class="modal" aria-hidden="true">
 
-            <div class="modal-content">
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
 
-                <span id="fechar-modal">&times;</span>
+                <button id="fechar-modal" type="button" aria-label="Fechar detalhes">&times;</button>
 
-                <img id="modal-img">
+                <img id="modal-img" alt="">
 
                 <div class="modal-info">
 
@@ -136,8 +141,8 @@
 
                     <p>✉️ <span id="modal-email"></span></p>
 
-                    <a id="modal-site" target="_blank">
-                        Visitar Site
+                    <a id="modal-site">
+                        Enviar e-mail
                     </a>
 
                     <button id="btn-seguir">

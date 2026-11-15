@@ -4,7 +4,13 @@ const avatarConteudo = document.getElementById('avatarConteudo');
 const cameraBtn = document.getElementById('cameraBtn');
 const btnSeguir = document.getElementById('btnSeguir');
 const grade = document.getElementById('grade');
+const btnGaleria = document.querySelector('.btn-galeria');
 const CHAVE = 'fotoPerfil';
+const nomePerfil = document.querySelector('.nome');
+
+if (nomePerfil) {
+    nomePerfil.textContent = localStorage.getItem('nome') || 'Meu perfil';
+}
 
 // Aplica a foto no avatar
 function aplicarFoto(src) {
@@ -16,11 +22,20 @@ function aplicarFoto(src) {
 }
 
 // Abre o seletor de arquivos
-avatarBtn.addEventListener('click', () => inputFoto.click());
-cameraBtn.addEventListener('click', () => inputFoto.click());
+if (inputFoto && avatarBtn) {
+    avatarBtn.addEventListener('click', () => inputFoto.click());
+}
+if (inputFoto && cameraBtn) {
+    cameraBtn.addEventListener('click', () => inputFoto.click());
+}
+if (btnGaleria && grade) {
+    btnGaleria.addEventListener('click', () => {
+        grade.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+}
 
 // Lê a imagem escolhida, reduz o tamanho e exibe
-inputFoto.addEventListener('change', () => {
+if (inputFoto) inputFoto.addEventListener('change', () => {
     const arquivo = inputFoto.files[0];
     if (!arquivo) return;
     if (!arquivo.type.startsWith('image/')) {
@@ -57,7 +72,7 @@ try {
 } catch (err) { }
 
 // Botão Seguir
-btnSeguir.addEventListener('click', () => {
+if (btnSeguir) btnSeguir.addEventListener('click', () => {
     const seguindo = btnSeguir.classList.toggle('seguindo');
     btnSeguir.textContent = seguindo ? 'Seguindo' : 'Seguir';
 });
@@ -85,7 +100,7 @@ function mostrarFoto(card, src) {
 }
 
 // Gera os 9 cards
-for (let i = 0; i < 27; i++) {
+for (let i = 0; grade && i < 27; i++) {
     const card = document.createElement('button');
     card.className = 'card';
     card.setAttribute('aria-label', 'Foto ' + (i + 1));
@@ -125,23 +140,6 @@ inputGaleria.addEventListener('change', () => {
     inputGaleria.value = '';
 });
 
-
-document.getElementById('btnLimpar').addEventListener('click', () => {
-
-
-    // Remove do navegador
-    try {
-        localStorage.removeItem(CHAVE);
-        localStorage.removeItem(CHAVE_GALERIA);
-    } catch (err) { }
-
-    // Volta o avatar para a silhueta padrão
-    avatarConteudo.innerHTML = FOTO_PADRAO;
-
-    // Esvazia os cards
-    galeria = [];
-    Array.from(grade.children).forEach(card => { card.innerHTML = ''; });
-});
 
 // Retrair / expandir a lateral (celular)
 const lateral = document.querySelector('.lateral');

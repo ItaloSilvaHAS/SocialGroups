@@ -261,12 +261,17 @@ function abrirModal(id){
     ongs.find(item =>
     item.id === id);
 
+const seguidos = JSON.parse(localStorage.getItem("projetosSeguidos") || "[]");
+const seguindo = seguidos.includes(id);
 seguidoresTexto.textContent =
-`❤️ ${ong.seguidores} pessoas seguem este projeto`;
+`❤️ ${ong.seguidores + Number(seguindo)} pessoas seguem este projeto`;
 
 btnSeguir.dataset.id = id;
+btnSeguir.textContent = seguindo ? "Deixar de seguir" : "Seguir Projeto";
+btnSeguir.classList.toggle("seguindo", seguindo);
 
     modal.classList.add("ativo");
+    modal.setAttribute("aria-hidden", "false");
 
     modalImg.src = 
     ong.imagem;
@@ -289,8 +294,8 @@ btnSeguir.dataset.id = id;
     modalEmail.textContent =
     ong.email;
 
-    modalSite.href =
-    ong.site;
+    modalSite.href = `mailto:${ong.email}`;
+    modalSite.textContent = "Enviar e-mail";
 }
 
 //fechar modal abaixo
@@ -327,7 +332,22 @@ document
 .onclick = ()=>{
 
     modal.classList.remove("ativo");
+    modal.setAttribute("aria-hidden", "true");
 };
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        modal.classList.remove("ativo");
+        modal.setAttribute("aria-hidden", "true");
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("ativo")) {
+        modal.classList.remove("ativo");
+        modal.setAttribute("aria-hidden", "true");
+    }
+});
 
 //pesquisa abaixo
 
@@ -398,6 +418,7 @@ function filtrarProjetos(){
     });
 
     paginaAtual = 1;
+    listaFiltrada = resultado;
 
     renderizarProjetos(resultado);
 }
@@ -460,17 +481,25 @@ function criarPaginacao(lista){
 }
 
 let listaFiltrada = [...ongs];
-
-renderizarProjetos(listaFiltrada);
+const buscaInicial = new URLSearchParams(window.location.search).get("busca") || "";
+pesquisa.value = buscaInicial;
+if (buscaInicial) {
+    filtrarProjetos();
+} else {
+    renderizarProjetos(listaFiltrada);
+}
 
 // Menu mobile!!
 
 const menuBtn = document.getElementById("menuBtn");
 const menuLista = document.getElementById("menuLista");
 
-menuBtn.addEventListener("click", () => {
-    menuLista.classList.toggle("ativo");
-});
+if (menuBtn && menuLista) {
+    menuBtn.addEventListener("click", () => {
+        const aberto = menuLista.classList.toggle("ativo");
+        menuBtn.setAttribute("aria-expanded", String(aberto));
+    });
+}
 
 
 // botão d seguir
@@ -483,24 +512,22 @@ document.getElementById("seguidores");
 
 // evento do botão d seguir
 
-btnSeguir.addEventListener("click",()=>{
+btnSeguir.addEventListener("click", () => {
+    const id = Number(btnSeguir.dataset.id);
+    const ong = ongs.find((item) => item.id === id);
+    if (!ong) return;
 
-    const id =
-    Number(btnSeguir.dataset.id);
+    const seguidos = JSON.parse(localStorage.getItem("projetosSeguidos") || "[]");
+    const seguindo = seguidos.includes(id);
+    const atualizados = seguindo
+        ? seguidos.filter((projetoId) => projetoId !== id)
+        : [...seguidos, id];
+    localStorage.setItem("projetosSeguidos", JSON.stringify(atualizados));
 
-    const ong =
-    ongs.find(item=>item.id === id);
-
-    ong.seguidores++;
-
+    btnSeguir.textContent = seguindo ? "Seguir Projeto" : "Deixar de seguir";
+    btnSeguir.classList.toggle("seguindo", !seguindo);
     seguidoresTexto.textContent =
-    `❤️ ${ong.seguidores} pessoas seguem este projeto`;
-
-    btnSeguir.textContent =
-    "✅ Seguindo";
-
-    btnSeguir.classList.add("seguindo");
-
+        `❤️ ${ong.seguidores + Number(!seguindo)} pessoas seguem este projeto`;
 });
 
 // Troca dos botões por Perfil abaixo !!

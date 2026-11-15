@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro</title>
+    <link rel="icon" type="image/png" href="../imagens/logo com borda.png">
     <link rel="stylesheet" href="../css/Cadastro.css">
 </head>
 
@@ -39,12 +40,12 @@
 
             <button onclick="voltar()" class="voltarONG">← Voltar</button>
 
-            <form>
-                <input type="text" id="ongNome" placeholder="Nome da ONG" required>
+            <form id="formCadastroOng">
+                <input type="text" id="ongNome" placeholder="Nome da ONG" autocomplete="organization" required>
                 <input type="text" id="ongCnpj" placeholder="CNPJ" required>
-                <input type="email" id="ongEmail" placeholder="E-mail" required>
-                <input type="password" id="ongSenha" placeholder="Senha" required>
-                <input type="button" value="Cadastrar" onclick="cadastrarONG()" class="cadastrarONG">
+                <input type="email" id="ongEmail" placeholder="E-mail" autocomplete="email" required>
+                <input type="password" id="ongSenha" placeholder="Senha" autocomplete="new-password" required>
+                <input type="submit" value="Cadastrar" class="cadastrarONG">
             </form>
 
         </div>
@@ -55,15 +56,14 @@
         <div id="formUsuario" class="formulario oculto">
             <h2>Cadastro Usuário</h2>
 
-            <button onclick="voltar()" class="voltarUsuario" id="volte">← Voltar</button>
+            <button onclick="voltar()" class="voltarUsuario">← Voltar</button>
 
-
-            <form>
-                <input type="text" id="userNome" placeholder="Nome" required>
+            <form id="formCadastroUsuario">
+                <input type="text" id="userNome" placeholder="Nome" autocomplete="name" required>
                 <input type="date" id="userNascimento">
-                <input type="email" id="userEmail" placeholder="E-mail" required>
-                <input type="password" id="userSenha" placeholder="Senha" required>
-                <input type="button" value="Cadastrar" onclick="cadastrarUsuario()" class="cadastrarUsuario">
+                <input type="email" id="userEmail" placeholder="E-mail" autocomplete="email" required>
+                <input type="password" id="userSenha" placeholder="Senha" autocomplete="new-password" required>
+                <input type="submit" value="Cadastrar" class="cadastrarUsuario">
             </form>
         </div>
 

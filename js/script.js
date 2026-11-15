@@ -1,137 +1,78 @@
-
-// animação da nav Abaixo abaixo!!
-const element = document.querySelector('.lista');
-element.classList.add('animate__animated', 'animate__fadeInDown');
-
-// Troca dos botões por Perfil abaixo !!
+// Scripts compartilhados pelas páginas públicas do site.
+const lista = document.querySelector(".lista");
+if (lista) {
+    lista.classList.add("animate__animated", "animate__fadeInDown");
+}
 
 function abrirPerfilOng() {
-    window.location.href = "../Pages/PerfilOng.html";
+    window.location.href = new URL("../Pages/PerfilOng.html", document.baseURI).href;
 }
 
 function abrirPerfilUser() {
-    window.location.href = "../Pages/PerfilUser.html";
+    window.location.href = new URL("../Pages/PerfilUser.html", document.baseURI).href;
 }
 
 const areaUsuario = document.querySelector(".areaUsuario");
-
-if (
-    areaUsuario &&
-    localStorage.getItem("logado") === "ong"
-) {
-    areaUsuario.innerHTML = `
-        <button onclick="abrirPerfilOng()" class="PerfilOng">
-            Perfil
-        </button>
-    `;
-}else if( localStorage.getItem("logado") === "user"){
-
-    areaUsuario.innerHTML = `
-        <button onclick="abrirPerfilUser()" class="PerfilUser">
-            Perfil
-        </button>
-        `;
-}
-
-// Troca automatica dos slides abaixo!! 
-
-let count = 1;
-
-setInterval(() => {
-    count++;
-
-    if (count > 4) {
-        count = 1;
+if (areaUsuario) {
+    const tipoConta = localStorage.getItem("logado");
+    if (tipoConta === "ong") {
+        areaUsuario.innerHTML = '<button class="PerfilOng" type="button">Perfil</button>';
+        areaUsuario.querySelector("button").addEventListener("click", abrirPerfilOng);
+    } else if (tipoConta === "user") {
+        areaUsuario.innerHTML = '<button class="PerfilUser" type="button">Perfil</button>';
+        areaUsuario.querySelector("button").addEventListener("click", abrirPerfilUser);
     }
-
-    document.getElementById("radio" + count).checked = true;
-}, 15000);
-
-// Menu mobile!!
+}
 
 const menuBtn = document.getElementById("menuBtn");
 const menuLista = document.getElementById("menuLista");
+if (menuBtn && menuLista) {
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.addEventListener("click", () => {
+        const aberto = menuLista.classList.toggle("ativo");
+        menuBtn.setAttribute("aria-expanded", String(aberto));
+    });
+}
 
-menuBtn.addEventListener("click", () => {
-    menuLista.classList.toggle("ativo");
-});
+// A busca do cabeçalho leva à lista de projetos e organizações.
+const buscaCabecalho = document.querySelector("nav .barra-pesquisa #pesquisa");
+if (buscaCabecalho) {
+    buscaCabecalho.setAttribute("aria-label", "Buscar projetos sociais");
+    buscaCabecalho.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || !buscaCabecalho.value.trim()) return;
+        const destino = new URL("../Pages/projetos.html", document.baseURI);
+        destino.searchParams.set("busca", buscaCabecalho.value.trim());
+        window.location.href = destino.href;
+    });
+}
 
-//add touch nos slides para mobile -Educação
+function configurarCarrossel(ids, seletor, intervalo = true) {
+    const radios = ids.map((id) => document.getElementById(id));
+    if (radios.some((radio) => !radio)) return;
 
-const sliderEducacao = document.querySelector(".conteudo .slider");
+    let indiceAtual = Math.max(0, radios.findIndex((radio) => radio.checked));
+    const mostrar = (indice) => {
+        indiceAtual = (indice + radios.length) % radios.length;
+        radios[indiceAtual].checked = true;
+    };
 
-let startX = 0;
-
-sliderEducacao.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX;
-});
-
-sliderEducacao.addEventListener("touchend", (e) => {
-
-    let endX = e.changedTouches[0].clientX;
-    let distancia = endX - startX;
-
-    if (distancia < -50) {
-        // próxima imagem
-        count++;
-
-        if (count > 4) count = 1;
-
-        document.getElementById("radio" + count).checked = true;
+    if (intervalo) {
+        window.setInterval(() => mostrar(indiceAtual + 1), 15000);
     }
 
-    if (distancia > 50) {
-        // imagem anterior
-        count--;
-
-        if (count < 1) count = 4;
-
-        document.getElementById("radio" + count).checked = true;
+    const area = document.querySelector(seletor);
+    if (area) {
+        let inicioX = 0;
+        area.addEventListener("touchstart", (event) => {
+            inicioX = event.touches[0].clientX;
+        }, { passive: true });
+        area.addEventListener("touchend", (event) => {
+            const distancia = event.changedTouches[0].clientX - inicioX;
+            if (Math.abs(distancia) < 45) return;
+            mostrar(indiceAtual + (distancia < 0 ? 1 : -1));
+        }, { passive: true });
     }
+}
 
-});
-
-//add touch nos slides para mobile - Reciclagem
-
-let countReciclagem = 5;
-
-const sliderReciclagem = document.querySelector(".conteudo2 .slider");
-
-let startX2 = 0;
-
-sliderReciclagem.addEventListener("touchstart", (e) => {
-    startX2 = e.touches[0].clientX;
-});
-
-sliderReciclagem.addEventListener("touchend", (e) => {
-
-    let endX2 = e.changedTouches[0].clientX;
-    let distancia2 = endX2 - startX2;
-
-    if (distancia2 < -50) {
-
-        countReciclagem++;
-
-        if (countReciclagem > 8) {
-            countReciclagem = 5;
-        }
-
-        document.getElementById(
-            "radio" + countReciclagem
-        ).checked = true;
-    }
-
-    if (distancia2 > 50) {
-
-        countReciclagem--;
-
-        if (countReciclagem < 5) {
-            countReciclagem = 8;
-        }
-
-        document.getElementById(
-            "radio" + countReciclagem
-        ).checked = true;
-    }
-
-});
+configurarCarrossel(["radio1", "radio2", "radio3", "radio4"], ".conteudo .slider");
+configurarCarrossel(["radio5", "radio6", "radio7", "radio8"], ".conteudo2 .slider");

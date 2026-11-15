@@ -53,9 +53,10 @@ const menuBtn = document.getElementById("menuBtn");
 const menuLista = document.getElementById("menuLista");
 
 if (menuBtn && menuLista) {
-
+    menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.addEventListener("click", () => {
-        menuLista.classList.toggle("ativo");
+        const aberto = menuLista.classList.toggle("ativo");
+        menuBtn.setAttribute("aria-expanded", String(aberto));
     });
 
 }
@@ -150,11 +151,11 @@ if (
     }
 
     if (btnleft) {
-        btnleft.addEventListener("click", proximo);
+        btnleft.addEventListener("click", anterior);
     }
 
     if (btnright) {
-        btnright.addEventListener("click", anterior);
+        btnright.addEventListener("click", proximo);
     }
 
     atualizar();
@@ -168,30 +169,18 @@ console.log("Slides encontrados:", slides.length);
 //add touch nos slides para
 
 const carrossel = document.querySelector(".carrossel-vertical");
- 
 let startX = 0;
 let startY = 0;
- 
-carrossel.addEventListener("touchstart", (e) => {
-startX = e.touches[0].clientX;
-startY = e.touches[0].clientY;
-});
- 
-carrossel.addEventListener("touchend", (e) => {
-const endX = e.changedTouches[0].clientX;
-const endY = e.changedTouches[0].clientY;
- 
-const deltaX = endX - startX;
-const deltaY = endY - startY;
- 
-// Ignora movimentos mais verticais do que horizontais
-if (Math.abs(deltaX) < Math.abs(deltaY)) return;
- 
-if (deltaX > 50) {
-anterior();
+if (carrossel) {
+    carrossel.addEventListener("touchstart", (event) => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+    }, { passive: true });
+
+    carrossel.addEventListener("touchend", (event) => {
+        const deltaX = event.changedTouches[0].clientX - startX;
+        const deltaY = event.changedTouches[0].clientY - startY;
+        if (Math.abs(deltaX) < Math.abs(deltaY) || Math.abs(deltaX) < 45) return;
+        deltaX > 0 ? anterior() : proximo();
+    }, { passive: true });
 }
- 
-if (deltaX < -50) {
-proximo();
-}
-});

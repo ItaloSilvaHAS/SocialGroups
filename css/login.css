@@ -290,6 +290,76 @@
      background-repeat: no-repeat;
      background-size: cover;
  }
+ }
+
+ @media (max-width: 800px) {
+     html,
+     body {
+         width: 100%;
+         min-width: 320px;
+         min-height: 100%;
+         height: auto;
+         overflow-x: hidden;
+     }
+
+     body {
+         min-height: 100vh;
+         background-image: url(../imagens/Img\ cadastro\ login.jpg);
+         background-attachment: scroll;
+         background-position: center;
+         background-repeat: no-repeat;
+         background-size: cover;
+     }
+
+     .conteiner {
+         min-height: 100vh;
+         height: auto;
+         padding: 72px 16px 28px;
+         background-attachment: scroll;
+     }
+
+     .conteiner .form {
+         position: relative;
+         width: min(100%, 420px);
+         height: auto;
+         min-height: 0;
+         padding: 18px;
+     }
+
+     .conteiner .form h1 {
+         padding: 34px 0 28px;
+         font-size: clamp(30px, 8vw, 40px);
+     }
+
+     .conteiner .form form {
+         width: 100%;
+         padding: 8px 0;
+     }
+
+     .conteiner .form form p {
+         margin: 28px 0;
+     }
+
+     .conteiner .form form p input {
+         min-height: 44px;
+         box-sizing: border-box;
+     }
+
+     .conteiner .form .botao {
+         width: 100%;
+         min-height: 46px;
+     }
+
+     .conteiner .voltar {
+         position: absolute;
+         top: 12px;
+         left: 12px;
+         right: auto;
+         bottom: auto;
+         margin: 0;
+         min-height: 40px;
+     }
+ }
 
  body .voltar {
      position: relative;
@@ -303,7 +373,5 @@
      border-radius: 5px;
      cursor: pointer;
      box-shadow: 1px 5px 0px rgba(0, 47, 255, 0.1);
-
- }
 
  }

@@ -194,7 +194,7 @@ main .conteudo p {
 }
 
 
-main .conteudo #bordainterna {
+main .conteudo .bordainterna {
     border: 1px solid #000000;
     height: auto
 }
@@ -334,7 +334,7 @@ main .conteudo2 p {
 }
 
 
-main .conteudo2 #bordainterna {
+main .conteudo2 .bordainterna {
     border: 1px solid #000000;
     height: auto
 }

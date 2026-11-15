@@ -66,7 +66,8 @@ async function cadastrar(conta, senha) {
     window.location.href = '../index.html';
 }
 
-function cadastrarONG() {
+function cadastrarONG(event) {
+    event.preventDefault();
     const nome  = document.getElementById('ongNome').value.trim();
     const cnpj  = document.getElementById('ongCnpj').value.trim();
     const email = document.getElementById('ongEmail').value.trim().toLowerCase();
@@ -79,7 +80,8 @@ function cadastrarONG() {
     cadastrar({ tipo: 'ong', nome, cnpj, email }, senha);
 }
 
-function cadastrarUsuario() {
+function cadastrarUsuario(event) {
+    event.preventDefault();
     const nome       = document.getElementById('userNome').value.trim();
     const nascimento = document.getElementById('userNascimento').value;
     const email      = document.getElementById('userEmail').value.trim().toLowerCase();
@@ -91,3 +93,6 @@ function cadastrarUsuario() {
     }
     cadastrar({ tipo: 'user', nome, nascimento, email }, senha);
 }
+
+document.getElementById('formCadastroOng')?.addEventListener('submit', cadastrarONG);
+document.getElementById('formCadastroUsuario')?.addEventListener('submit', cadastrarUsuario);

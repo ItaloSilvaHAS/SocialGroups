@@ -182,7 +182,7 @@ main #formOng input, main #formUsuario input {
     border-radius: 5px;
 }
 
-main #formOng input[type="button"], main #formUsuario input[type="button"] {
+main #formOng input[type="submit"], main #formUsuario input[type="submit"] {
     background-color: #2aace9;
     color: #fff;
     border: none;
@@ -263,8 +263,8 @@ main #formOng input[type="button"], main #formUsuario input[type="button"] {
         box-sizing: border-box;
     }
 
-    main #formOng input[type="button"],
-    main #formUsuario input[type="button"]{
+    main #formOng input[type="submit"],
+    main #formUsuario input[type="submit"]{
         left: 0;
         top: 0;
         width: 100%;
@@ -314,4 +314,111 @@ main #formOng input[type="button"], main #formUsuario input[type="button"] {
         justify-content: center;
         padding: 30px 15px;
 }
+}
+
+@media screen and (max-width: 800px) {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        min-width: 320px;
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    main {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 0 24px;
+    }
+
+    body main > .voltar {
+        position: static;
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        margin: 4px 0 12px;
+    }
+
+    main .selecao {
+        position: static;
+        display: flex;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 230px;
+        margin: 20px auto;
+        padding: 22px 18px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #menuInicial {
+        display: grid;
+        width: 100%;
+        gap: 14px;
+    }
+
+    main .selecao .ONG,
+    main .selecao .Usuario {
+        position: static;
+        width: 100%;
+        min-height: 48px;
+        margin: 0;
+        padding: 12px;
+        font-size: 17px;
+    }
+
+    main .formulario {
+        width: 100%;
+        height: auto;
+        margin: 12px auto 24px;
+        padding: 18px;
+    }
+
+    main #formOng h2,
+    main #formUsuario h2 {
+        margin: 4px 0 14px;
+        font-size: 1.35rem;
+    }
+
+    main .voltarONG,
+    main .voltarUsuario {
+        position: static;
+        min-height: 42px;
+        margin: 0 0 12px;
+        padding: 8px 12px;
+    }
+
+    main #formOng form,
+    main #formUsuario form {
+        display: grid;
+        gap: 10px;
+    }
+
+    main #formOng input,
+    main #formUsuario input {
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    main #formOng input[type="submit"],
+    main #formUsuario input[type="submit"] {
+        position: static;
+        min-height: 46px;
+        margin-top: 4px;
+    }
 }
