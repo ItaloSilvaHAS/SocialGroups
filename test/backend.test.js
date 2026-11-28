@@ -177,8 +177,58 @@ test("cadastro, permissões, publicações e inscrições funcionam com SQLite",
   const activeProfile = await api("/api/auth/me", { cookie: login.cookie });
   assert.equal(activeProfile.result.user.name, "Pessoa Voluntária");
 
+  const unauthenticatedProfileUpdate = await api("/api/profile", {
+    method: "PATCH",
+    body: { name: "Sem sessão", about: "Não deve salvar." },
+  });
+  assert.equal(unauthenticatedProfileUpdate.response.status, 401);
+
+  const userProfileUpdate = await api("/api/profile", {
+    method: "PATCH",
+    cookie: login.cookie,
+    body: {
+      name: "Pessoa Voluntária Atualizada",
+      about: "Quero apoiar ações de educação.",
+      mission: "Usuários não podem alterar a missão da ONG.",
+    },
+  });
+  assert.equal(userProfileUpdate.response.status, 200);
+  assert.equal(userProfileUpdate.result.user.name, "Pessoa Voluntária Atualizada");
+  assert.equal(userProfileUpdate.result.user.about, "Quero apoiar ações de educação.");
+  assert.equal(userProfileUpdate.result.user.mission, "");
+
+  const savedUserProfile = await api("/api/auth/me", { cookie: login.cookie });
+  assert.equal(savedUserProfile.result.user.name, "Pessoa Voluntária Atualizada");
+  assert.equal(savedUserProfile.result.user.about, "Quero apoiar ações de educação.");
+
+  const ongProfileUpdate = await api("/api/profile", {
+    method: "PATCH",
+    cookie: ongCookie,
+    body: {
+      name: "ONG de Teste Atualizada",
+      about: "Atuamos com educação comunitária.",
+      mission: "Ampliar o acesso à educação.",
+    },
+  });
+  assert.equal(ongProfileUpdate.response.status, 200);
+  assert.equal(ongProfileUpdate.result.user.role, "ong");
+  assert.equal(ongProfileUpdate.result.user.name, "ONG de Teste Atualizada");
+  assert.equal(ongProfileUpdate.result.user.about, "Atuamos com educação comunitária.");
+  assert.equal(ongProfileUpdate.result.user.mission, "Ampliar o acesso à educação.");
+
+  const savedOngProfile = await api("/api/auth/me", { cookie: ongCookie });
+  assert.equal(savedOngProfile.result.user.mission, "Ampliar o acesso à educação.");
+
   const profilePage = await fetch(`${baseUrl}/Pages/PerfilUser.html`);
   assert.equal(profilePage.status, 200);
+  const profileMarkup = await profilePage.text();
+  assert.match(profileMarkup, /id="profileEditor"/);
+  assert.match(profileMarkup, /id="profileAbout"/);
+  const ongProfilePage = await fetch(`${baseUrl}/Pages/PerfilOng.html`);
+  assert.equal(ongProfilePage.status, 200);
+  const ongProfileMarkup = await ongProfilePage.text();
+  assert.match(ongProfileMarkup, /id="profileMission"/);
+  assert.doesNotMatch(ongProfileMarkup, />\s*Doação\s*</);
   const privateSource = await fetch(`${baseUrl}/server.js`);
   assert.equal(privateSource.status, 404);
 });

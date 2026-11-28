@@ -11,6 +11,93 @@ body {
     margin: 0 auto;
 }
 
+.profile-editor {
+    display: grid;
+    gap: 10px;
+    margin: 16px;
+    padding: 18px;
+    border: 1px solid #cfd6db;
+    border-radius: 8px;
+    background: #f8f6f4;
+}
+
+.profile-editor[hidden] {
+    display: none;
+}
+
+.profile-editor h2 {
+    margin-bottom: 4px;
+    font-size: 20px;
+}
+
+.profile-editor label {
+    font-weight: 600;
+}
+
+.profile-editor input,
+.profile-editor textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #9aa8b2;
+    border-radius: 6px;
+    background: #fff;
+    color: #2d3a45;
+    font: inherit;
+}
+
+.profile-editor textarea {
+    resize: vertical;
+}
+
+.profile-editor input:focus-visible,
+.profile-editor textarea:focus-visible,
+.profile-editor button:focus-visible {
+    outline: 3px solid #2193c4;
+    outline-offset: 2px;
+}
+
+.profile-editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.profile-editor-actions button {
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-save {
+    background: #2193c4;
+    color: #fff;
+}
+
+.profile-cancel {
+    border-color: #9aa8b2 !important;
+    background: #fff;
+    color: #2d3a45;
+}
+
+.profile-editor-actions button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.profile-status {
+    min-height: 1.5em;
+    margin: 0 16px 8px;
+    color: #18794e;
+}
+
+.profile-status[data-state="error"] {
+    color: #b42318;
+}
+
 @media (max-width: 800px) {
     html,
     body {
@@ -34,10 +121,6 @@ body {
         height: auto;
         padding: 0;
         text-align: left;
-    }
-
-    .perfil > .topo:has(.doar) {
-        min-height: 295px;
     }
 
     .perfil .btn-voltar {
@@ -97,14 +180,6 @@ body {
         font-size: 15px;
     }
 
-    .perfil .doar {
-        position: absolute;
-        top: 198px;
-        left: 128px;
-        min-height: 42px;
-        padding: 8px 14px;
-    }
-
     .perfil .estatisticas {
         position: absolute;
         top: 205px;
@@ -115,10 +190,6 @@ body {
         gap: 8px 16px;
         font-size: 13px;
         white-space: normal;
-    }
-
-    .perfil > .topo:has(.doar) .estatisticas {
-        top: 252px;
     }
 
     .perfil .corpo {

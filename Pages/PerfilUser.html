@@ -70,6 +70,7 @@
             <main class="principal">
                 <section class="sobre" id="sobre">
                     <span>Um pouco sobre mim:</span>
+                    <p id="profileAboutText">Conte um pouco sobre você.</p>
                 </section>
 
                 <section class="interesses" id="interesses">
@@ -78,7 +79,9 @@
                 </section>
 
                 <section class="barra">
-                    <button class="btn-editar">Editar Perfil</button>
+                    <button class="btn-editar" type="button" aria-controls="profileEditor" aria-expanded="false">
+                        Editar Perfil
+                    </button>
                     <button class="btn-camera" id="cameraBtn" aria-label="Trocar foto de perfil"
                         title="Trocar foto de perfil">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -96,6 +99,21 @@
                         </svg>
                     </button>
                 </section>
+
+                <form class="profile-editor" id="profileEditor" hidden>
+                    <h2>Editar perfil</h2>
+                    <label for="profileName">Nome</label>
+                    <input id="profileName" name="name" type="text" maxlength="120" required>
+
+                    <label for="profileAbout">Sobre mim</label>
+                    <textarea id="profileAbout" name="about" maxlength="2000" rows="4"></textarea>
+
+                    <div class="profile-editor-actions">
+                        <button class="profile-save" type="submit">Salvar alterações</button>
+                        <button class="profile-cancel" id="cancelProfileEdit" type="button">Cancelar</button>
+                    </div>
+                </form>
+                <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
 
                 <section class="grade" id="grade"></section>
             </main>

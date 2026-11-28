@@ -7,6 +7,16 @@ const grade = document.getElementById('grade');
 const btnGaleria = document.querySelector('.btn-galeria');
 const CHAVE = 'fotoPerfil';
 const nomePerfil = document.querySelector('.nome');
+const btnEditarPerfil = document.querySelector('.btn-editar');
+const profileEditor = document.getElementById('profileEditor');
+const profileNameInput = document.getElementById('profileName');
+const profileAboutInput = document.getElementById('profileAbout');
+const profileMissionInput = document.getElementById('profileMission');
+const profileAboutText = document.getElementById('profileAboutText');
+const profileMissionText = document.getElementById('profileMissionText');
+const profileStatus = document.getElementById('profileStatus');
+const profileSaveButton = profileEditor?.querySelector('.profile-save');
+let perfilAtual = null;
 
 if (nomePerfil) {
     nomePerfil.textContent = localStorage.getItem('nome') || 'Meu perfil';
@@ -27,7 +37,7 @@ async function carregarPerfilDaSessao() {
             return;
         }
 
-        if (nomePerfil) nomePerfil.textContent = user.name;
+        atualizarExibicaoPerfil(user);
         localStorage.setItem('logado', user.role);
         localStorage.setItem('nome', user.name);
     } catch {
@@ -37,6 +47,83 @@ async function carregarPerfilDaSessao() {
 }
 
 carregarPerfilDaSessao();
+
+function atualizarExibicaoPerfil(user) {
+    perfilAtual = user;
+    if (nomePerfil) nomePerfil.textContent = user.name;
+    if (profileAboutText) {
+        profileAboutText.textContent = user.about || 'Nenhuma descrição informada ainda.';
+    }
+    if (profileMissionText) {
+        profileMissionText.textContent = user.mission || 'Nenhuma missão informada ainda.';
+    }
+    if (btnEditarPerfil) btnEditarPerfil.disabled = false;
+}
+
+function abrirEditorPerfil() {
+    if (!perfilAtual || !profileEditor) return;
+
+    profileNameInput.value = perfilAtual.name || '';
+    profileAboutInput.value = perfilAtual.about || '';
+    if (profileMissionInput) profileMissionInput.value = perfilAtual.mission || '';
+    profileStatus.textContent = '';
+    profileStatus.removeAttribute('data-state');
+    profileEditor.hidden = false;
+    btnEditarPerfil.setAttribute('aria-expanded', 'true');
+    profileNameInput.focus();
+}
+
+function fecharEditorPerfil() {
+    if (!profileEditor) return;
+    profileEditor.hidden = true;
+    btnEditarPerfil.setAttribute('aria-expanded', 'false');
+    btnEditarPerfil.focus();
+}
+
+if (btnEditarPerfil && profileEditor) {
+    btnEditarPerfil.disabled = true;
+    btnEditarPerfil.addEventListener('click', abrirEditorPerfil);
+    document.getElementById('cancelProfileEdit')?.addEventListener('click', fecharEditorPerfil);
+}
+
+if (profileEditor) {
+    profileEditor.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        profileStatus.textContent = '';
+        profileStatus.removeAttribute('data-state');
+        profileSaveButton.disabled = true;
+
+        const body = {
+            name: profileNameInput.value.trim(),
+            about: profileAboutInput.value.trim(),
+        };
+        if (profileMissionInput) body.mission = profileMissionInput.value.trim();
+
+        try {
+            const resposta = await fetch('../api/profile', {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+            });
+            const resultado = await resposta.json();
+            if (!resposta.ok) {
+                throw new Error(resultado.error || 'Não foi possível salvar o perfil.');
+            }
+
+            atualizarExibicaoPerfil(resultado.user);
+            localStorage.setItem('nome', resultado.user.name);
+            profileStatus.textContent = 'Perfil atualizado.';
+            profileStatus.dataset.state = 'success';
+            fecharEditorPerfil();
+        } catch (error) {
+            profileStatus.textContent = error.message || 'Não foi possível salvar o perfil.';
+            profileStatus.dataset.state = 'error';
+        } finally {
+            profileSaveButton.disabled = false;
+        }
+    });
+}
 
 // Aplica a foto no avatar
 function aplicarFoto(src) {

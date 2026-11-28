@@ -150,28 +150,6 @@ body {
         background: #6b7b86;
     }
 
-    .doar {
-        position: absolute;
-        right: 65vw;
-        top: 40px;
-        transform: translateX(-10%);
-        background: #00ff37;
-        color: #fff;
-        border: none;
-        border-radius: 8px;
-        font-size: 17px;
-        padding: 9px 18px;
-        cursor: pointer;
-        transition: background .2s;
-    }
-
-
-    .doar:hover {
-        background: #1d8d3e;
-    }
-
-
-
     .estatisticas {
         position: absolute;
         left: 320px;
@@ -404,21 +382,6 @@ body {
             top: 80px;
             left: -100px;
         }
-
-        .doar{
-        position: absolute;
-        right: 35vw;
-        top: 248px;
-        transform: translateX(-10%);
-        background: #14b60e;
-        color: #fff;
-        border: none;
-        border-radius: 8px;
-        font-size: 17px;
-        padding: 9px 18px;
-        cursor: pointer;
-        transition: background .2s;
-    }
 
         .avatar-wrap .avaliacao,
         .estatisticas {

@@ -46,8 +46,6 @@
 
             <button class="btn-seguir" id="btnSeguir">Seguir</button>
 
-            <button class="doar">Doação</button>
-
             <div class="estatisticas">
                 <span>ONGs Seguidas:#####</span>
                 <span>Eventos :#####</span>
@@ -74,15 +72,18 @@
             <main class="principal">
                 <section class="sobre" id="sobre">
                     <span>Sobre nossa Organização:</span>
+                    <p id="profileAboutText">Apresente sua organização.</p>
                 </section>
 
                 <section class="interesses" id="interesses">
                     <strong>Nossa Missão:</strong>
-                    <small>###</small>
+                    <small id="profileMissionText">Descreva a missão da organização.</small>
                 </section>
 
                 <section class="barra">
-                    <button class="btn-editar">Editar Perfil</button>
+                    <button class="btn-editar" type="button" aria-controls="profileEditor" aria-expanded="false">
+                        Editar Perfil
+                    </button>
                     <button class="btn-camera" id="cameraBtn" aria-label="Trocar foto de perfil"
                         title="Trocar foto de perfil">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -100,6 +101,24 @@
                         </svg>
                     </button>
                 </section>
+
+                <form class="profile-editor" id="profileEditor" hidden>
+                    <h2>Editar perfil da ONG</h2>
+                    <label for="profileName">Nome da organização</label>
+                    <input id="profileName" name="name" type="text" maxlength="120" required>
+
+                    <label for="profileAbout">Sobre a organização</label>
+                    <textarea id="profileAbout" name="about" maxlength="2000" rows="4"></textarea>
+
+                    <label for="profileMission">Missão</label>
+                    <textarea id="profileMission" name="mission" maxlength="2000" rows="4"></textarea>
+
+                    <div class="profile-editor-actions">
+                        <button class="profile-save" type="submit">Salvar alterações</button>
+                        <button class="profile-cancel" id="cancelProfileEdit" type="button">Cancelar</button>
+                    </div>
+                </form>
+                <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
 
                 <section class="grade" id="grade"></section>
             </main>
