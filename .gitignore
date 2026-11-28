@@ -1,0 +1,43 @@
+# Dependências instaladas localmente
+node_modules/
+
+# Banco de dados e arquivos locais do SQLite
+.data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Segredos e configurações privadas
+.env
+.env.*D
+!.env.example
+.npmrc
+!.npmrc.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Saídas de build, cobertura e arquivos temporários
+dist/
+build/
+coverage/
+.nyc_output/
+generated-artifacts/
+.cache/
+tmp/
+temp/
+.tmp/
+
+# Arquivos do sistema operacional e IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
