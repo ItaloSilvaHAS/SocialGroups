@@ -1,3 +1,6 @@
+// Navegação do perfil relativa à raiz do site, inclusive em subpastas.
+const raizDoProjeto = new URL("../", document.currentScript.src);
+
 //pequno banco d dados
 
 const ongs = [
@@ -533,11 +536,11 @@ btnSeguir.addEventListener("click", () => {
 // Troca dos botões por Perfil abaixo !!
 
 function abrirPerfilOng() {
-    window.location.href = "../Pages/PerfilOng.html";
+    window.location.href = new URL("Pages/PerfilOng.html", raizDoProjeto).href;
 }
 
 function abrirPerfilUser() {
-    window.location.href = "../Pages/PerfilUser.html";
+    window.location.href = new URL("Pages/PerfilUser.html", raizDoProjeto).href;
 }
 
 const areaUsuario = document.querySelector(".areaUsuario");

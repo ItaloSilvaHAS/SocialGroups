@@ -12,6 +12,32 @@ if (nomePerfil) {
     nomePerfil.textContent = localStorage.getItem('nome') || 'Meu perfil';
 }
 
+async function carregarPerfilDaSessao() {
+    try {
+        const resposta = await fetch('../api/auth/me', { credentials: 'same-origin' });
+        if (!resposta.ok) {
+            window.location.replace('../Pages/Login.html');
+            return;
+        }
+
+        const { user } = await resposta.json();
+        const perfilOng = window.location.pathname.endsWith('/PerfilOng.html');
+        if ((perfilOng && user.role !== 'ong') || (!perfilOng && user.role !== 'user')) {
+            window.location.replace(user.role === 'ong' ? '../Pages/PerfilOng.html' : '../Pages/PerfilUser.html');
+            return;
+        }
+
+        if (nomePerfil) nomePerfil.textContent = user.name;
+        localStorage.setItem('logado', user.role);
+        localStorage.setItem('nome', user.name);
+    } catch {
+        alert('Não foi possível validar sua sessão. Verifique se o servidor está funcionando.');
+        window.location.replace('../Pages/Login.html');
+    }
+}
+
+carregarPerfilDaSessao();
+
 // Aplica a foto no avatar
 function aplicarFoto(src) {
     avatarConteudo.innerHTML = '';

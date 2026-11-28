@@ -105,7 +105,17 @@
     <input type="file" id="inputFoto" accept="image/*" hidden>
 
     <script src="../js/perfilUser.js"></script>
-    <script> function logout(){ localStorage.removeItem("logado"); window.location.href = "../index.html";} </script>
+    <script>
+        async function logout() {
+            try {
+                await fetch("../api/auth/logout", { method: "POST", credentials: "same-origin" });
+            } finally {
+                localStorage.removeItem("logado");
+                localStorage.removeItem("nome");
+                window.location.href = "../index.html";
+            }
+        }
+    </script>
 </body>
 
 </html>

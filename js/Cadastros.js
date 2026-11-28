@@ -36,34 +36,28 @@ function voltar() {
 }
 
 
-// cadastro abaixo
+// O cadastro agora é validado e salvo pelo servidor no banco SQLite.
+async function cadastrar(conta) {
+    try {
+        const resposta = await fetch('../api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(conta)
+        });
+        const resultado = await resposta.json();
 
-async function hashSenha(senha) {
-    const dados = new TextEncoder().encode(senha);
-    const buf = await crypto.subtle.digest('SHA-256', dados);
-    return Array.from(new Uint8Array(buf))
-        .map(b => b.toString(16).padStart(2, '0')).join('');
-}
+        if (!resposta.ok) {
+            alert(resultado.error || 'Não foi possível criar a conta.');
+            return;
+        }
 
-function lerContas() {
-    return JSON.parse(localStorage.getItem('contas') || '[]');
-}
-
-async function cadastrar(conta, senha) {
-    const contas = lerContas();
-
-    if (contas.some(c => c.email === conta.email)) {
-        alert('E-mail já cadastrado');
-        return;
+        localStorage.setItem('logado', resultado.user.role);
+        localStorage.setItem('nome', resultado.user.name);
+        window.location.href = '../index.html';
+    } catch {
+        alert('Não foi possível conectar ao servidor. Tente novamente.');
     }
-
-    conta.senhaHash = await hashSenha(senha);
-    contas.push(conta);
-    localStorage.setItem('contas', JSON.stringify(contas));
-
-    localStorage.setItem('logado', conta.tipo);   // "ong" ou "user"
-    localStorage.setItem('nome', conta.nome);
-    window.location.href = '../index.html';
 }
 
 function cadastrarONG(event) {
@@ -77,7 +71,7 @@ function cadastrarONG(event) {
         alert('Preencha todos os campos');
         return;
     }
-    cadastrar({ tipo: 'ong', nome, cnpj, email }, senha);
+    cadastrar({ role: 'ong', name: nome, cnpj, email, password: senha });
 }
 
 function cadastrarUsuario(event) {
@@ -91,7 +85,7 @@ function cadastrarUsuario(event) {
         alert('Preencha nome, e-mail e senha');
         return;
     }
-    cadastrar({ tipo: 'user', nome, nascimento, email }, senha);
+    cadastrar({ role: 'user', name: nome, birthDate: nascimento, email, password: senha });
 }
 
 document.getElementById('formCadastroOng')?.addEventListener('submit', cadastrarONG);

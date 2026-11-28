@@ -13,14 +13,15 @@ if (listaAnimada) {
 
 
 // PERFIL
+const raizDoProjeto = new URL("../", document.currentScript.src);
 
 
 function abrirPerfilOng() {
-    window.location.href = "../Pages/PerfilOng.html";
+    window.location.href = new URL("Pages/PerfilOng.html", raizDoProjeto).href;
 }
 
 function abrirPerfilUser() {
-    window.location.href = "../Pages/PerfilUser.html";
+    window.location.href = new URL("Pages/PerfilUser.html", raizDoProjeto).href;
 }
 
 const areaUsuario = document.querySelector(".areaUsuario");

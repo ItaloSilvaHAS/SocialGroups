@@ -5,21 +5,24 @@ if (lista) {
 }
 
 function abrirPerfilOng() {
-    window.location.href = new URL("../Pages/PerfilOng.html", document.baseURI).href;
+    window.location.href = new URL("Pages/PerfilOng.html", raizDoProjeto).href;
 }
 
 function abrirPerfilUser() {
-    window.location.href = new URL("../Pages/PerfilUser.html", document.baseURI).href;
+    window.location.href = new URL("Pages/PerfilUser.html", raizDoProjeto).href;
 }
+
+const scriptDeNavegacao = document.currentScript;
+const raizDoProjeto = new URL("../", scriptDeNavegacao?.src || window.location.href);
 
 const areaUsuario = document.querySelector(".areaUsuario");
 if (areaUsuario) {
     const tipoConta = localStorage.getItem("logado");
     if (tipoConta === "ong") {
-        areaUsuario.innerHTML = '<button class="PerfilOng" type="button">Perfil</button>';
+        areaUsuario.innerHTML = '<button class="PerfilOng" type="button"><span class="icone-perfil" aria-hidden="true">●</span><span>Meu perfil</span></button>';
         areaUsuario.querySelector("button").addEventListener("click", abrirPerfilOng);
     } else if (tipoConta === "user") {
-        areaUsuario.innerHTML = '<button class="PerfilUser" type="button">Perfil</button>';
+        areaUsuario.innerHTML = '<button class="PerfilUser" type="button"><span class="icone-perfil" aria-hidden="true">●</span><span>Meu perfil</span></button>';
         areaUsuario.querySelector("button").addEventListener("click", abrirPerfilUser);
     }
 }
