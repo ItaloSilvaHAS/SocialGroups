@@ -1,0 +1,499 @@
+/*
+ * SocialGroups — NGO event publishing
+ * A small, warm editorial layer for the event tools only.
+ */
+.event-publications-section {
+    --event-ink: #263c3a;
+    --event-muted: #667875;
+    --event-paper: #f7f5ec;
+    --event-panel: #fffdf7;
+    --event-line: #d8dfd3;
+    --event-green: #32685c;
+    --event-green-dark: #244f47;
+    --event-coral: #bd604b;
+    --event-coral-soft: #f7e8e1;
+    --event-focus: #b45c46;
+
+    position: relative;
+    isolation: isolate;
+    margin: clamp(20px, 4vw, 42px) clamp(14px, 3vw, 32px) 34px;
+    padding: clamp(20px, 3vw, 34px);
+    overflow: hidden;
+    border: 1px solid var(--event-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(201, 220, 199, .42), transparent 34%),
+        var(--event-paper);
+    color: var(--event-ink);
+    box-shadow: 0 14px 38px rgba(39, 65, 58, .08);
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+.event-publications-section::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 100%;
+    background: var(--event-green);
+    content: "";
+}
+
+.event-publications-section *,
+.event-publications-section *::before,
+.event-publications-section *::after {
+    box-sizing: border-box;
+}
+
+.event-publications-section #eventEditor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin: 0 0 30px;
+    padding: clamp(18px, 2.5vw, 26px);
+    border: 1px solid #d7dfd2;
+    border-radius: 16px;
+    background: rgba(255, 253, 247, .9);
+    box-shadow: 0 5px 16px rgba(39, 65, 58, .045);
+}
+
+.event-publications-section #eventEditor > * {
+    min-width: 0;
+}
+
+.event-publications-section #eventEditor label {
+    align-self: end;
+    margin-bottom: -9px;
+    color: var(--event-green-dark);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.event-publications-section #eventTitle,
+.event-publications-section #eventDescription,
+.event-publications-section #eventStart,
+.event-publications-section #eventEnd,
+.event-publications-section #eventLocation,
+.event-publications-section #eventLocationUrl {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #bdcbc0;
+    border-radius: 9px;
+    background: #fffefa;
+    color: var(--event-ink);
+    font: inherit;
+    font-size: .96rem;
+    line-height: 1.45;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.event-publications-section #eventDescription {
+    grid-column: 1 / -1;
+    min-height: 118px;
+    resize: vertical;
+}
+
+.event-publications-section #eventTitle,
+.event-publications-section #eventLocation,
+.event-publications-section #eventLocationUrl,
+.event-publications-section #eventDescription {
+    grid-column: 1 / -1;
+}
+
+.event-publications-section #eventEditor label[for="eventTitle"],
+.event-publications-section #eventEditor label[for="eventDescription"],
+.event-publications-section #eventEditor label[for="eventLocation"],
+.event-publications-section #eventEditor label[for="eventLocationUrl"] {
+    grid-column: 1 / -1;
+}
+
+.event-publications-section #eventEditor label[for="eventStart"] {
+    grid-column: 1;
+}
+
+.event-publications-section #eventEditor label[for="eventEnd"] {
+    grid-column: 2;
+}
+
+.event-publications-section #eventStart {
+    grid-column: 1;
+}
+
+.event-publications-section #eventEnd {
+    grid-column: 2;
+}
+
+.event-publications-section #eventTitle:hover,
+.event-publications-section #eventDescription:hover,
+.event-publications-section #eventStart:hover,
+.event-publications-section #eventEnd:hover,
+.event-publications-section #eventLocation:hover,
+.event-publications-section #eventLocationUrl:hover {
+    border-color: #91aa9a;
+}
+
+.event-publications-section #eventTitle:focus-visible,
+.event-publications-section #eventDescription:focus-visible,
+.event-publications-section #eventStart:focus-visible,
+.event-publications-section #eventEnd:focus-visible,
+.event-publications-section #eventLocation:focus-visible,
+.event-publications-section #eventLocationUrl:focus-visible,
+.event-publications-section #eventEditor button:focus-visible,
+.event-publications-section .event-publication__actions button:focus-visible,
+.event-publications-section .event-publication__actions a:focus-visible {
+    outline: 3px solid var(--event-focus);
+    outline-offset: 3px;
+}
+
+.event-publications-section #eventTitle::placeholder,
+.event-publications-section #eventDescription::placeholder,
+.event-publications-section #eventLocation::placeholder,
+.event-publications-section #eventLocationUrl::placeholder {
+    color: #899691;
+    opacity: 1;
+}
+
+.event-publications-section #eventEditor button,
+.event-publications-section .event-publication__actions button,
+.event-publications-section .event-publication__actions a {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.event-publications-section #eventSaveButton {
+    grid-column: 1;
+    justify-self: start;
+    min-width: 148px;
+    background: var(--event-green);
+    color: #fffdf7;
+}
+
+.event-publications-section #eventSaveButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--event-green-dark);
+}
+
+.event-publications-section #eventCancelEdit {
+    grid-column: 2;
+    justify-self: start;
+    border-color: #bac9bf;
+    background: transparent;
+    color: var(--event-green-dark);
+}
+
+.event-publications-section #eventCancelEdit:hover:not(:disabled) {
+    border-color: var(--event-green);
+    background: #eaf0e8;
+}
+
+.event-publications-section #eventEditor button:disabled,
+.event-publications-section .event-publication__actions button:disabled {
+    cursor: wait;
+    opacity: .58;
+}
+
+.event-publications-section #eventFormStatus {
+    grid-column: 1 / -1;
+    min-height: 1.45em;
+    margin: -3px 0 0;
+    color: var(--event-green-dark);
+    font-size: .9rem;
+    line-height: 1.45;
+}
+
+.event-publications-section #eventFormStatus[data-state="error"] {
+    color: #a33f31;
+}
+
+.event-publications-section #eventFormStatus[data-state="success"] {
+    color: #2d6a4e;
+}
+
+.event-publications-section #eventPublications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.event-publications-section .event-publication {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 20px 20px 17px;
+    border: 1px solid var(--event-line);
+    border-radius: 14px;
+    background: var(--event-panel);
+    box-shadow: 0 4px 13px rgba(39, 65, 58, .045);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.event-publications-section .event-publication:hover {
+    transform: translateY(-2px);
+    border-color: #b8c9ba;
+    box-shadow: 0 9px 22px rgba(39, 65, 58, .09);
+}
+
+.event-publications-section .event-publication__title {
+    margin: 0 0 9px;
+    color: var(--event-green-dark);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.2rem, 2vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.event-publications-section .event-publication__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0 0 12px;
+    color: var(--event-muted);
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.event-publications-section .event-publication__details > * {
+    overflow-wrap: anywhere;
+}
+
+.event-publications-section .event-publication__details a {
+    color: var(--event-green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.event-publications-section .event-publication__details a:hover {
+    color: var(--event-coral);
+}
+
+.event-publications-section .event-publication__description {
+    margin: 0 0 18px;
+    color: #455a55;
+    font-size: .94rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.event-publications-section .event-publication__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #e7e9df;
+}
+
+.event-publications-section .event-publication__edit {
+    border-color: #bdcfc4 !important;
+    background: #edf3ec;
+    color: var(--event-green-dark);
+}
+
+.event-publications-section .event-publication__edit:hover {
+    background: #dfeade;
+}
+
+.event-publications-section .event-publication__delete {
+    border-color: #e8c7bc !important;
+    background: var(--event-coral-soft);
+    color: #963f31;
+}
+
+.event-publications-section .event-publication__delete:hover {
+    border-color: #d9a899 !important;
+    background: #f2d8ce;
+}
+
+.event-publications-section [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 640px) {
+    .event-publications-section {
+        margin: 18px 12px 26px;
+        padding: 19px 15px 17px 19px;
+        border-radius: 15px;
+    }
+
+    .event-publications-section #eventEditor {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        padding: 15px;
+    }
+
+    .event-publications-section #eventEditor label,
+    .event-publications-section #eventEditor label[for="eventStart"],
+    .event-publications-section #eventEditor label[for="eventEnd"],
+    .event-publications-section #eventTitle,
+    .event-publications-section #eventDescription,
+    .event-publications-section #eventStart,
+    .event-publications-section #eventEnd,
+    .event-publications-section #eventLocation,
+    .event-publications-section #eventLocationUrl,
+    .event-publications-section #eventSaveButton,
+    .event-publications-section #eventCancelEdit {
+        grid-column: 1;
+    }
+
+    .event-publications-section #eventPublications {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-publications-section .event-publication {
+        padding: 17px 16px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-publications-section *,
+    .event-publications-section *::before,
+    .event-publications-section *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.event-publications-heading {
+    margin-bottom: 20px;
+}
+
+.event-publications-heading h2 {
+    margin: 0;
+    color: #244f47;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.event-publications-heading p:last-child {
+    max-width: 620px;
+    margin: 8px 0 0;
+    color: var(--event-muted);
+    line-height: 1.6;
+}
+
+.event-publications-eyebrow {
+    margin: 0 0 5px;
+    color: var(--event-green);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.event-publications-section #eventEditor {
+    display: block;
+}
+
+.event-publications-section .event-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.event-publications-section .event-form-field {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+}
+
+.event-publications-section .event-form-field--wide {
+    grid-column: 1 / -1;
+}
+
+.event-publications-section #eventEditor .event-form-field label {
+    align-self: auto;
+    margin: 0;
+}
+
+.event-publications-section .event-form-field #eventTitle,
+.event-publications-section .event-form-field #eventDescription,
+.event-publications-section .event-form-field #eventStart,
+.event-publications-section .event-form-field #eventEnd,
+.event-publications-section .event-form-field #eventLocation,
+.event-publications-section .event-form-field #eventLocationUrl {
+    grid-column: auto;
+}
+
+.event-publications-section .event-form-field label span {
+    color: var(--event-muted);
+    font-weight: 400;
+}
+
+.event-publications-section .event-form-note {
+    margin: 14px 0 4px;
+    color: var(--event-muted);
+    font-size: .86rem;
+    line-height: 1.5;
+}
+
+.event-publications-section #eventFormStatus {
+    margin: 5px 0;
+}
+
+.event-publications-section .event-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.event-publications-section #eventSaveButton,
+.event-publications-section #eventCancelEdit {
+    grid-column: auto;
+    justify-self: auto;
+}
+
+.event-publications-section .event-publications-list > h3 {
+    margin: 0 0 14px;
+    color: var(--event-green-dark);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.35rem;
+}
+
+.event-publications-section .event-publications-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed #bdcdbf;
+    border-radius: 12px;
+    background: rgba(255, 253, 247, .75);
+    color: var(--event-muted);
+    line-height: 1.6;
+}
+
+.event-publications-section .event-publications-empty--error {
+    border-color: #ddb4a8;
+    color: #963f31;
+}
+
+@media (max-width: 640px) {
+    .event-publications-section .event-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-publications-section .event-form-field--wide {
+        grid-column: 1;
+    }
+}

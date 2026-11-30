@@ -14,18 +14,6 @@ if (menuBtn && menuLista) {
     });
 }
 
-// A busca do cabeçalho leva à lista de projetos e organizações.
-const buscaCabecalho = document.querySelector("nav .barra-pesquisa #pesquisa");
-if (buscaCabecalho) {
-    buscaCabecalho.setAttribute("aria-label", "Buscar projetos sociais");
-    buscaCabecalho.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" || !buscaCabecalho.value.trim()) return;
-        const destino = new URL("../Pages/projetos.html", document.baseURI);
-        destino.searchParams.set("busca", buscaCabecalho.value.trim());
-        window.location.href = destino.href;
-    });
-}
-
 function configurarCarrossel(ids, seletor, intervalo = true) {
     const radios = ids.map((id) => document.getElementById(id));
     if (radios.some((radio) => !radio)) return;

@@ -98,6 +98,12 @@ function makeContentRouter(db, type) {
       if (!payload.start_at || !Number.isFinite(Date.parse(payload.start_at))) {
         return { error: "Informe uma data e hora válidas para o evento." };
       }
+      if (payload.end_at && !Number.isFinite(Date.parse(payload.end_at))) {
+        return { error: "Informe uma data e hora válidas para o término." };
+      }
+      if (payload.end_at && Date.parse(payload.end_at) <= Date.parse(payload.start_at)) {
+        return { error: "O término precisa acontecer depois do início." };
+      }
       if (!payload.location) return { error: "Informe o local do evento." };
     }
 

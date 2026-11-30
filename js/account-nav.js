@@ -3,6 +3,19 @@
     const scriptUrl = document.currentScript?.src || window.location.href;
     const siteRoot = new URL("../", scriptUrl);
     const areaUsuario = document.querySelector(".areaUsuario");
+    const buscaCabecalho = document.querySelector(".barra-pesquisa #busca-cabecalho");
+
+    if (buscaCabecalho) {
+        buscaCabecalho.setAttribute("aria-label", "Buscar projetos sociais");
+        buscaCabecalho.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" || !buscaCabecalho.value.trim()) return;
+
+            const destino = new URL("Pages/projetos.html", siteRoot);
+            destino.searchParams.set("busca", buscaCabecalho.value.trim());
+            window.location.href = destino.href;
+        });
+    }
+
     if (!areaUsuario) return;
 
     async function carregarContaDaSessao() {

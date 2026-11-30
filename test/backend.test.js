@@ -108,6 +108,29 @@ test("cadastro, permissões, publicações e inscrições funcionam com SQLite",
   });
   assert.equal(event.response.status, 201);
 
+  const invalidEventRange = await api("/api/events", {
+    method: "POST",
+    cookie: ongCookie,
+    body: {
+      title: "Horário inválido",
+      description: "O término não pode anteceder o início.",
+      start_at: "2027-01-10T12:00:00.000Z",
+      end_at: "2027-01-10T11:00:00.000Z",
+      location: "São Paulo",
+    },
+  });
+  assert.equal(invalidEventRange.response.status, 400);
+
+  const publicEvents = await api("/api/events?q=Mutirão");
+  assert.equal(publicEvents.response.status, 200);
+  assert.equal(publicEvents.result.items.length, 1);
+  assert.equal(publicEvents.result.items[0].ong_name, "ONG de Teste");
+
+  const ongPublications = await api("/api/profile/publications", { cookie: ongCookie });
+  assert.equal(ongPublications.response.status, 200);
+  assert.equal(ongPublications.result.events.length, 1);
+  assert.equal(ongPublications.result.events[0].title, "Mutirão comunitário");
+
   const userSignup = await api("/api/auth/register", {
     method: "POST",
     body: {
@@ -133,6 +156,18 @@ test("cadastro, permissões, publicações e inscrições funcionam com SQLite",
   });
   assert.equal(forbiddenPublish.response.status, 403);
 
+  const forbiddenEventPublish = await api("/api/events", {
+    method: "POST",
+    cookie: userCookie,
+    body: {
+      title: "Evento sem permissão",
+      description: "Usuários não podem publicar eventos.",
+      start_at: "2027-01-10T09:00:00.000Z",
+      location: "São Paulo",
+    },
+  });
+  assert.equal(forbiddenEventPublish.response.status, 403);
+
   const publicCauses = await api("/api/causes?q=escolar");
   assert.equal(publicCauses.response.status, 200);
   assert.equal(publicCauses.result.items.length, 1);
@@ -154,6 +189,11 @@ test("cadastro, permissões, publicações e inscrições funcionam com SQLite",
     cookie: userCookie,
   });
   assert.equal(eventSignup.response.status, 201);
+  const duplicateEventSignup = await api(`/api/events/${event.result.item.id}/participate`, {
+    method: "POST",
+    cookie: userCookie,
+  });
+  assert.equal(duplicateEventSignup.response.status, 409);
 
   const userActivities = await api("/api/profile/volunteer-signups", { cookie: userCookie });
   assert.equal(userActivities.result.items.length, 2);

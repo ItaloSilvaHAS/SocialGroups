@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="../imagens/logo com borda.png">
     <link rel="stylesheet" href="../css/PerfilOng.css">
     <link rel="stylesheet" href="../css/profile-responsive.css">
+    <link rel="stylesheet" href="../css/ong-event-publishing.css">
 </head>
 
 
@@ -65,6 +66,7 @@
                     <a href="#grade">Galeria de Participações</a>
                     <a href="#sobre">Sobre a organização</a>
                     <a href="#interesses">Missão</a>
+                    <a href="#publicacoes-eventos">Meus eventos</a>
                     <a href="../index.html">Página inicial</a>
                 </nav>
             </aside>
@@ -120,6 +122,69 @@
                 </form>
                 <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
 
+                <section class="event-publications-section" id="publicacoes-eventos">
+                    <header class="event-publications-heading">
+                        <div>
+                            <p class="event-publications-eyebrow">Publicações da ONG</p>
+                            <h2>Eventos</h2>
+                            <p>Compartilhe uma ação com voluntários e acompanhe seus eventos publicados.</p>
+                        </div>
+                    </header>
+
+                    <form id="eventEditor" class="event-publication-form">
+                        <input id="eventId" name="id" type="hidden">
+                        <div class="event-form-grid">
+                            <div class="event-form-field event-form-field--wide">
+                                <label for="eventTitle">Título do evento</label>
+                                <input id="eventTitle" name="title" type="text" maxlength="120" required
+                                    placeholder="Ex.: Mutirão de plantio">
+                            </div>
+
+                            <div class="event-form-field">
+                                <label for="eventStart">Data e horário de início</label>
+                                <input id="eventStart" name="start_at" type="datetime-local" required>
+                            </div>
+
+                            <div class="event-form-field">
+                                <label for="eventEnd">Data e horário de término <span>(opcional)</span></label>
+                                <input id="eventEnd" name="end_at" type="datetime-local">
+                            </div>
+
+                            <div class="event-form-field event-form-field--wide">
+                                <label for="eventDescription">Sobre o evento</label>
+                                <textarea id="eventDescription" name="description" maxlength="5000" rows="4"
+                                    required placeholder="Conte o que vai acontecer e como as pessoas podem ajudar."></textarea>
+                            </div>
+
+                            <div class="event-form-field">
+                                <label for="eventLocation">Local</label>
+                                <input id="eventLocation" name="location" type="text" maxlength="200" required
+                                    placeholder="Bairro, cidade ou endereço">
+                            </div>
+
+                            <div class="event-form-field">
+                                <label for="eventLocationUrl">Link com mais informações <span>(opcional)</span></label>
+                                <input id="eventLocationUrl" name="location_url" type="url" maxlength="500"
+                                    placeholder="https://">
+                            </div>
+                        </div>
+
+                        <p class="event-form-note">Ao publicar, o evento ficará visível na página pública de eventos.</p>
+                        <p id="eventFormStatus" class="event-form-status" role="status" aria-live="polite"></p>
+                        <div class="event-form-actions">
+                            <button id="eventSaveButton" class="event-action-primary" type="submit">Publicar evento</button>
+                            <button id="eventCancelEdit" class="event-action-secondary" type="button" hidden>Cancelar edição</button>
+                        </div>
+                    </form>
+
+                    <div class="event-publications-list">
+                        <h3>Seus eventos publicados</h3>
+                        <div id="eventPublications" aria-live="polite">
+                            <p class="event-publications-empty">Carregando seus eventos…</p>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="grade" id="grade"></section>
             </main>
         </div>
@@ -128,6 +193,7 @@
     <input type="file" id="inputFoto" accept="image/*" hidden>
 
     <script src="../js/perfilUser.js"></script>
+    <script src="../js/ong-events.js"></script>
     <script>
         async function logout() {
             try {

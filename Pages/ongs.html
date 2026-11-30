@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SocialGroups - Home</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-layout.css">
     <link rel="stylesheet" href="../css/account-nav.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
@@ -20,6 +21,18 @@
 
 <nav class="topo">
 
+    <div class="menu-mobile">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
+        <ul id="menuLista" class="menu-lista">
+            <li><a href="../index.html">Início</a></li>
+            <li><a href="projetos.html">Projetos e ONGs</a></li>
+            <li><a href="eventos.html">Eventos</a></li>
+            <li><a href="vagas.html">Vagas</a></li>
+        </ul>
+    </div>
+
     <img src="../imagens/logo com borda.png" height="120px" width="95px" class="logo">
     <img src="../imagens/logo escrita.png" height="90px" width="110px" class="logoescrita">
 
@@ -27,7 +40,7 @@
 <ul class="lista">
 
 <li><a href="../index.html"> Início </a></li>
-<li><a href="projetos.html"> Projetos </a></li>
+<li><a href="projetos.html"> Projetos e ONGs </a></li>
 <li><a href="eventos.html"> Eventos </a></li>
 <li><a href="vagas.html"> Vagas </a></li>
 
@@ -36,7 +49,7 @@
 
 <section class="barra-pesquisa">
 
-<input type="text" placeholder="Pesquisar..." id="pesquisa">
+<input type="search" placeholder="Buscar projetos sociais..." id="busca-cabecalho">
 
 </section>
 

@@ -1,0 +1,226 @@
+.events-page {
+    max-width: 1120px;
+    margin: clamp(36px, 6vw, 72px) auto clamp(64px, 9vh, 104px);
+    padding: clamp(24px, 4vw, 42px);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 20px;
+    background: rgba(255, 253, 248, .94);
+    box-shadow: 0 22px 70px rgba(21, 42, 32, .2);
+    color: #253b37;
+}
+
+.events-intro {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.events-eyebrow {
+    margin: 0 0 8px;
+    color: #5f8268;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.events-intro h1 {
+    margin: 0;
+    color: #254d42;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+}
+
+.events-intro > p:last-child {
+    margin: 12px 0 0;
+    color: #5f6e67;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.events-status {
+    margin: 0 0 10px;
+    color: #53685f;
+    font-size: .92rem;
+}
+
+.events-status[data-state="error"] {
+    color: #a33f31;
+}
+
+.events-status[data-state="empty"] {
+    margin: 30px 0 0;
+    padding: 22px;
+    border: 1px dashed #b7c5b8;
+    border-radius: 12px;
+    background: #f4f6ee;
+    text-align: center;
+}
+
+.events-list {
+    display: grid;
+    gap: 14px;
+}
+
+.events-page .event-card {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #d9e1d9;
+    border-radius: 15px;
+    background: #fffefa;
+    box-shadow: 0 4px 16px rgba(42, 68, 57, .05);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.events-page .event-card:hover {
+    transform: translateY(-2px);
+    border-color: #afc3b1;
+    box-shadow: 0 10px 24px rgba(42, 68, 57, .1);
+}
+
+.event-card-symbol {
+    display: grid;
+    min-height: 74px;
+    place-items: center;
+    padding: 8px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e6efdf, #d3e4d1);
+    color: #32685c;
+    font-size: .78rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.events-page .event-card-content {
+    min-width: 0;
+}
+
+.event-card-content h2 {
+    margin: 0;
+    color: #284f43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.events-page .event-card-date,
+.events-page .event-card-organizer,
+.events-page .event-card-description {
+    margin: 7px 0 0;
+    color: #5a6a63;
+    font-size: .92rem;
+    line-height: 1.55;
+}
+
+.events-page .event-card-date {
+    color: #426d5d;
+    font-weight: 650;
+}
+
+.events-page .event-card-location {
+    display: inline-block;
+    margin-top: 8px;
+    color: #466d5c;
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.events-page .event-card-location:hover {
+    color: #a75440;
+}
+
+.events-page .event-signup-button,
+.events-page .botao.azul {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #32685c;
+    color: #fffefa;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, transform .18s ease;
+}
+
+.events-page .event-signup-button:hover:not(:disabled),
+.events-page .botao.azul:hover {
+    transform: translateY(-1px);
+    background: #244f47;
+}
+
+.events-page .event-signup-button:focus-visible,
+.events-page .botao.azul:focus-visible {
+    outline: 3px solid #bd604b;
+    outline-offset: 3px;
+}
+
+.events-page .event-signup-button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.events-page .event-signup-button--complete {
+    background: #53775f;
+}
+
+.event-participation-note {
+    max-width: 190px;
+    margin: 0;
+    color: #66746c;
+    font-size: .82rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .events-page {
+        margin: 28px 14px 64px;
+        padding: 22px 16px;
+        border-radius: 15px;
+    }
+
+    .events-page .event-card {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .event-card-symbol {
+        min-height: 60px;
+    }
+
+    .events-page .event-card-content {
+        grid-column: 2;
+    }
+
+    .events-page .event-signup-button,
+    .events-page .botao.azul,
+    .events-page .event-participation-note {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .events-page *,
+    .events-page *::before,
+    .events-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
