@@ -32,6 +32,145 @@
 
  }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.conteiner {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    padding: 24px;
+    place-items: center;
+    background-attachment: scroll;
+}
+
+.conteiner .form {
+    position: relative;
+    width: min(100%, 420px);
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 14px;
+    background: rgba(21, 39, 50, .82);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .3);
+    backdrop-filter: blur(8px);
+}
+
+.conteiner .form h1 {
+    padding: 28px 0 24px;
+    color: #fff;
+    font-size: clamp(30px, 6vw, 40px);
+}
+
+.conteiner .form form {
+    display: grid;
+    width: 100%;
+    gap: 20px;
+    padding: 0;
+}
+
+.conteiner .form form p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.conteiner .form form p label {
+    position: static;
+    order: -1;
+    color: #fff;
+    font-size: 15px;
+    transform: none;
+    transition: none;
+}
+
+.conteiner .form form p input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #d0d9df;
+    border-radius: 7px;
+    background: #fff;
+    color: #17232c;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.conteiner .form form p input:focus-visible {
+    outline: 3px solid #72c8ee;
+    outline-offset: 2px;
+}
+
+.conteiner .form .botao {
+    min-height: 48px;
+    border: 0;
+    border-radius: 7px;
+    background: #168ac4;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+}
+
+.conteiner .form .botao:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.conteiner .form .voltar {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: auto;
+    bottom: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+}
+
+.login-status {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+    background: rgba(150, 30, 30, .5);
+    color: #fff;
+    line-height: 1.5;
+}
+
+.login-status[hidden] {
+    display: none;
+}
+
+.login-register {
+    margin: 18px 0 0;
+    color: #fff;
+    text-align: center;
+}
+
+.login-register a {
+    color: #9cddff;
+    font-weight: 700;
+}
+
+.login-register a:focus-visible {
+    outline: 2px solid #f2b544;
+    outline-offset: 3px;
+}
+
  body .voltar:hover {
      background-color: #f8ebeb;
      color: #000000;

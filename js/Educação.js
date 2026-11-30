@@ -12,41 +12,6 @@ if (listaAnimada) {
 }
 
 
-// PERFIL
-const raizDoProjeto = new URL("../", document.currentScript.src);
-
-
-function abrirPerfilOng() {
-    window.location.href = new URL("Pages/PerfilOng.html", raizDoProjeto).href;
-}
-
-function abrirPerfilUser() {
-    window.location.href = new URL("Pages/PerfilUser.html", raizDoProjeto).href;
-}
-
-const areaUsuario = document.querySelector(".areaUsuario");
-
-if (areaUsuario) {
-
-    if (localStorage.getItem("logado") === "user") {
-
-        areaUsuario.innerHTML = `
-            <button onclick="abrirPerfilUser()" class="PerfilUser">
-                Perfil
-            </button>
-        `;
-
-    } else if (localStorage.getItem("logado") === "ong") {
-
-        areaUsuario.innerHTML = `
-            <button onclick="abrirPerfilOng()" class="PerfilOng">
-                Perfil
-            </button>
-        `;
-    }
-}
-
-
 // MENU MOBILE
 
 

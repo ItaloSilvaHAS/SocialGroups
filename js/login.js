@@ -1,8 +1,15 @@
-document.getElementById('formLogin').addEventListener('submit', async (e) => {
+const formLogin = document.getElementById('formLogin');
+const loginStatus = document.getElementById('loginStatus');
+const loginButton = formLogin?.querySelector('[type="submit"]');
+
+formLogin?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('email').value.trim().toLowerCase();
     const senha = document.getElementById('password').value;
+    loginStatus.hidden = true;
+    loginStatus.textContent = '';
+    loginButton.disabled = true;
 
     try {
         const resposta = await fetch('../api/auth/login', {
@@ -14,7 +21,8 @@ document.getElementById('formLogin').addEventListener('submit', async (e) => {
         const resultado = await resposta.json();
 
         if (!resposta.ok) {
-            alert(resultado.error || 'E-mail ou senha inválidos.');
+            loginStatus.textContent = `${resultado.error || 'Não foi possível entrar.'} Confira seus dados ou crie uma conta nesta instalação.`;
+            loginStatus.hidden = false;
             return;
         }
 
@@ -22,6 +30,9 @@ document.getElementById('formLogin').addEventListener('submit', async (e) => {
         localStorage.setItem('nome', resultado.user.name);
         window.location.href = '../index.html';
     } catch {
-        alert('Não foi possível conectar ao servidor. Tente novamente.');
+        loginStatus.textContent = 'Não foi possível conectar ao servidor. Confira se ele está rodando e tente novamente.';
+        loginStatus.hidden = false;
+    } finally {
+        loginButton.disabled = false;
     }
 });

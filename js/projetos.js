@@ -1,6 +1,3 @@
-// Navegação do perfil relativa à raiz do site, inclusive em subpastas.
-const raizDoProjeto = new URL("../", document.currentScript.src);
-
 //pequno banco d dados
 
 const ongs = [
@@ -532,33 +529,3 @@ btnSeguir.addEventListener("click", () => {
     seguidoresTexto.textContent =
         `❤️ ${ong.seguidores + Number(!seguindo)} pessoas seguem este projeto`;
 });
-
-// Troca dos botões por Perfil abaixo !!
-
-function abrirPerfilOng() {
-    window.location.href = new URL("Pages/PerfilOng.html", raizDoProjeto).href;
-}
-
-function abrirPerfilUser() {
-    window.location.href = new URL("Pages/PerfilUser.html", raizDoProjeto).href;
-}
-
-const areaUsuario = document.querySelector(".areaUsuario");
-
-if (
-    areaUsuario &&
-    localStorage.getItem("logado") === "ong"
-) {
-    areaUsuario.innerHTML = `
-        <button onclick="abrirPerfilOng()" class="PerfilOng">
-            Perfil
-        </button>
-    `;
-}else if( localStorage.getItem("logado") === "user"){
-
-    areaUsuario.innerHTML = `
-        <button onclick="abrirPerfilUser()" class="PerfilUser">
-            Perfil
-        </button>
-        `;
-}
