@@ -11,6 +11,8 @@ body {
     display: flex;
     justify-content: center;
     height: 2150px;
+    width: 100%;
+
 
 
     .perfil {
