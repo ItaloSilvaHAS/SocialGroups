@@ -1,38 +1,26 @@
+let tipoContaAnterior;
+
 function mostrarFormulario(tipo) {
+    const formularios = {
+        ong: document.getElementById("formOng"),
+        usuario: document.getElementById("formUsuario"),
+    };
+    const formulario = formularios[tipo];
+    if (!formulario) return;
 
-    // Esconde os botões iniciais
-    document.querySelector(".selecao").style.display = "none";
-
- // Esconde o botão voltar
-    document.getElementById("volte").style.display = "none";
-
-    // Mostra o formulário correto
-    if (tipo === "ong") {
-        document.getElementById("formOng").style.display = "block";
-        
-    }
-
-    if (tipo === "usuario") {
-        document.getElementById("formUsuario").style.display = "block";
-
-    }
+    tipoContaAnterior = document.activeElement;
+    document.querySelector(".selecao").hidden = true;
+    document.getElementById("volte").hidden = true;
+    formulario.classList.remove("oculto");
+    formulario.querySelector(".voltar").focus();
 }
 
-
-// Troca dos botões por Perfil !!
-
 function voltar() {
-
-    // Mostra os botões novamente
-    document.querySelector(".selecao").style.display = "flex";
-
-// Mostra o botão voltar novamente
-    document.getElementById("volte").style.display = "block";
-
-    // Esconde os formulários
-    document.getElementById("formOng").style.display = "none";
-    document.getElementById("formUsuario").style.display = "none";
-
+    document.getElementById("formOng").classList.add("oculto");
+    document.getElementById("formUsuario").classList.add("oculto");
+    document.querySelector(".selecao").hidden = false;
+    document.getElementById("volte").hidden = false;
+    tipoContaAnterior?.focus();
 }
 
 

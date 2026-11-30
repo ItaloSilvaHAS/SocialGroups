@@ -44,11 +44,11 @@ nav .areaUsuario .PerfilOng:focus-visible {
     font-size: 10px;
 }
 
-@media (min-width: 801px) and (max-width: 1600px) {
+@media (min-width: 801px) {
     header .topo {
         position: relative;
         display: grid;
-        grid-template-columns: 56px 100px minmax(0, 1fr) minmax(180px, 240px);
+        grid-template-columns: 56px 100px minmax(0, 1fr) minmax(180px, 260px);
         grid-template-rows: 58px 44px;
         align-items: center;
         gap: 6px 12px;
@@ -136,6 +136,7 @@ nav .areaUsuario .PerfilOng:focus-visible {
         grid-column: 4;
         grid-row: 2;
         display: flex;
+        min-width: 0;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
@@ -149,6 +150,98 @@ nav .areaUsuario .PerfilOng:focus-visible {
         min-height: 44px;
         padding: 9px 12px;
         white-space: nowrap;
+    }
+}
+
+@media (max-width: 800px) {
+    header .topo {
+        position: relative;
+        display: flex;
+        flex-flow: row wrap;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: auto;
+        min-height: 76px;
+        margin: 0;
+        padding: 8px 14px 12px;
+        box-sizing: border-box;
+    }
+
+    .topo > .logo,
+    .topo > .logoescrita {
+        position: static;
+        display: block;
+        flex: 0 0 auto;
+        height: 58px;
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .topo > .logo {
+        width: 56px;
+    }
+
+    .topo > .logoescrita {
+        width: 100px;
+    }
+
+    .topo > .informações {
+        display: none;
+    }
+
+    .topo > .menu-mobile {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 30;
+        display: block;
+        margin-left: auto;
+    }
+
+    .topo > .barra-pesquisa {
+        position: static;
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+        margin: 2px 0 0;
+        overflow: visible;
+    }
+
+    .topo .barra-pesquisa #pesquisa {
+        position: static;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 12px;
+        box-sizing: border-box;
+    }
+
+    .topo > .areaUsuario {
+        position: static;
+        flex: 1 0 100%;
+        justify-content: flex-end;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .topo .areaUsuario button {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 9px 12px;
+        white-space: nowrap;
+    }
+
+    .topo .areaUsuario .PerfilUser,
+    .topo .areaUsuario .PerfilOng {
+        min-width: 120px;
     }
 }
 
