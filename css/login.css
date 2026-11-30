@@ -281,7 +281,8 @@ body .voltar:hover {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 789px;
+        height: 500px;
+        width: 93%;
         background-image: url(../imagens/Img\ cadastro\ login.jpg);
         background-attachment: fixed;
         background-position: center;
@@ -292,7 +293,7 @@ body .voltar:hover {
 
     .form {
         border: 1px solid rgb(253, 253, 253);
-        width: 300px;
+        width: 250px;
         height: 400px;
         justify-content: center;
         backdrop-filter: blur(4px);

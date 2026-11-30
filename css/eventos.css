@@ -192,6 +192,7 @@ main {
 footer {
     background: #2c3a47;
     height: 150px;
+    margin-top: 10%;
 }
 
 /* Estilos aplicados apenas em celulares Abaixo --- telas até 800 px */
