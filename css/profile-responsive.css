@@ -36,7 +36,6 @@ body .perfil {
 }
 
 .perfil .sair {
-    position: absolute;
     top: 12px;
     right: 16px;
     bottom: auto;

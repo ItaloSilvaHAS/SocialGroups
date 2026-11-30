@@ -49,11 +49,12 @@ nav .lista {
     list-style: none;
     display: flex;
     gap: 80px;
-    font-size: 18px;
+    font-size: 25px;
 
 }
 
 nav .lista a {
+    list-style: none;
     text-decoration: none;
     color: rgb(255, 255, 255);
 
@@ -366,7 +367,7 @@ main .slide img {
 
 main .manual-navigation {
     position: relative;
-    top: 4vw;
+    top: 2%;
     right: 26%;
     display: flex;
     justify-content: center;
@@ -375,6 +376,17 @@ main .manual-navigation {
 
 }
 
+
+  main .manual-navigation2 {
+    position: relative;
+    top: 2%;
+    right: 26%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+}
 main .manual-btn {
     width: 15px !important;
     height: 15px !important;
@@ -421,7 +433,7 @@ main .first {
 footer {
   background: #2c3a47;
   height: 150px;
-  margin-top: 25%
+  margin-top: 50%
 }
 
 
@@ -619,7 +631,7 @@ footer {
 
     main .manual-navigation {
         position: relative;
-        top: -160px;
+       bottom: 12%;
         margin-left: 200px;
         display: flex;
         justify-content: center;
@@ -628,7 +640,7 @@ footer {
 
     main .manual-navigation2 {
         position: relative;
-        top: -160px;
+        bottom: 12%;
         margin-left: 200px;
         display: flex;
         justify-content: center;
@@ -643,7 +655,7 @@ footer {
 footer {
   background: #2c3a47;
   height: 150px;
- margin-top: -35%
+ margin-top: -75px;
 }
 
 

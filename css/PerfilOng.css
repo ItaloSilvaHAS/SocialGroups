@@ -30,16 +30,14 @@ body {
     }
 
     .sair {
-        position: relative;
         padding: 10px;
         border-radius: 15px;
         background-color: transparent;
-        bottom: -40px;
-        margin-left: 400px;
+      
     }
 
     .btn-icone {
-        position: absolute;
+
         top: 12px;
         background: none;
         border: none;
